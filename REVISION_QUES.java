@@ -46,6 +46,35 @@ public class REVISION_QUES {
     }
     }
 
+    public static String largeststr(String fruits[]){
+        String largest = fruits[0];
+        for(int i =0; i< fruits.length; i++){
+            if(largest.compareTo(fruits[i]) < 0){
+                largest = fruits[i];
+            }
+
+        }
+        return largest;
+    }
+     
+    public static String compress(String str){
+        StringBuilder sb = new StringBuilder ("");
+        Integer count = 1;
+        for(int i = 0; i< str.length(); i++){
+            while(i < str.length()-1 && str.charAt(i) == str.charAt(i+1) ){
+                count ++;
+                i++;
+            }
+            sb.append(str.charAt(i));
+            if(count > 1){
+                sb.append(count.toString());
+            }
+
+
+        }
+        return sb.toString();
+    }
+
     public static void main(String[] args) {
         // int matrix[][] = new int [3][3];
         // int matrix[][] = {
@@ -56,9 +85,9 @@ public class REVISION_QUES {
         // int array[][] = { {4,7,8},{8,8,7} };
         // int key = 7;
         // System.out.println(matrix_rev(array, key));
-        int[][] nums = { { 1, 4, 9 }, { 11, 4, 3 }, { 2, 2, 3 } };
+    //     int[][] nums = { { 1, 4, 9 }, { 11, 4, 3 }, { 2, 2, 3 } };
 
-       transpose(nums);
+    //    transpose(nums);
         // WRONG CODE******
 
         // matrix.length = for rows
@@ -84,6 +113,22 @@ public class REVISION_QUES {
 
         // System.out.println(min);
         // System.out.println("found at " + minrow + "," + mincol);
+
+        // String str1 = "priya";
+        // String str2 = new String ("priya");
+        // if(str1.equals(str2)){
+        //     System.out.println("same");
+        // }else{
+        //     System.out.println("not same");
+        // }
+
+        // String fruits[] = { "apple", "mango" , "grapes"};
+        // System.out.println(largeststr(fruits));
+
+        String str = " aaaabbbccd";
+        System.out.println(compress(str));
+
+
 
     }
 
